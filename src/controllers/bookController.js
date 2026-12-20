@@ -1,4 +1,4 @@
-const db = require('../db');
+const db = require('../../db');
 const CustomNotFoundError = require('../errors/CustomNotFoundError');
 
 async function getBookById(req, res) {

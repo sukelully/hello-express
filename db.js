@@ -1,23 +1,41 @@
 // db.js
+class Database {
+    constructor() {
+        this.authors = [
+            { id: 1, name: 'Bryan' },
+            { id: 2, name: 'Christian' },
+            { id: 3, name: 'Jason' },
+        ];
+        this.books = [
+            { id: 1, title: 'Harry Potter' },
+            { id: 2, title: 'Airplane' },
+            { id: 3, title: 'Lord of the Rings' },
+        ];
+    }
 
-const authors = [
-    { id: 1, name: 'Bryan' },
-    { id: 2, name: 'Christian' },
-    { id: 3, name: 'Jason' },
-];
+    async getAuthors() {
+        return this.authors;
+    }
 
-const books = [
-    { id: 1, title: 'Harry Potter' },
-    { id: 2, title: 'Airplane' },
-    { id: 3, title: 'Lord of the Rings' },
-];
+    async getAuthorById(authorId) {
+        return this.authors.find((author) => author.id === authorId);
+    }
 
-async function getAuthorById(authorId) {
-    return authors.find((author) => author.id === authorId);
+    async createAuthor(name) {
+        const newAuthor = { id: this._newId(this.authors), name: name };
+        this.authors.push(newAuthor);
+        return newAuthor;
+    }
+
+    async getBookById(bookId) {
+        return this.books.find((book) => book.id === bookId);
+    }
+
+    _newId(table) {
+        const newId = Math.max(0, ...table.map((row) => row.id)) + 1;
+        console.log(newId);
+        return newId;
+    }
 }
 
-async function getBookById(bookId) {
-    return books.find((book) => book.id === bookId);
-}
-
-module.exports = { getAuthorById, getBookById };
+module.exports = new Database();

@@ -16,7 +16,7 @@
   "main": "index.js",
   "scripts": {
     "prettier": "npx prettier . --write",
-    "dev": "node --run start -- --watch",
+    "dev": "node --watch src/app.js",
     "start": "node src/app.js",
     "lint": "npx eslint ."
   },
