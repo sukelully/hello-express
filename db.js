@@ -13,6 +13,8 @@ class Database {
         ];
     }
 
+    // Authors
+
     async getAuthors() {
         return this.authors;
     }
@@ -21,14 +23,25 @@ class Database {
         return this.authors.find((author) => author.id === authorId);
     }
 
-    async createAuthor(name) {
-        const newAuthor = { id: this._newId(this.authors), name: name };
+    async createAuthor(authorName) {
+        const newAuthor = { id: this._newId(this.authors), name: authorName };
         this.authors.push(newAuthor);
         return newAuthor;
     }
 
+    // Books
+    async getBooks() {
+        return this.books;
+    }
+
     async getBookById(bookId) {
         return this.books.find((book) => book.id === bookId);
+    }
+
+    async createBook(bookTitle) {
+        const newBook = { id: this._newId(this.books), title: bookTitle };
+        this.books.push(newBook);
+        return newBook;
     }
 
     _newId(table) {

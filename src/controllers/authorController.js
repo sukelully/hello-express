@@ -28,8 +28,7 @@ class AuthorController {
     }
 
     async createAuthor(req, res) {
-        const authorName = req.body;
-        console.log(authorName);
+        const { authorName } = req.body;
         const newAuthor = await db.createAuthor(authorName);
 
         res.send(newAuthor);
