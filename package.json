@@ -27,6 +27,7 @@
     "prettier": "3.6.2"
   },
   "dependencies": {
+    "ejs": "^7.0.2",
     "express": "^5.1.0"
   }
 }
